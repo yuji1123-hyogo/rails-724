@@ -1,0 +1,11 @@
+<header class="bg-[#062424] text-[#9d4646] p-2 flex justify-between">
+    <span class="font-bold">BAUKIS2</span>
+    <%=
+        if current_staff_member
+          link_to 'ログアウト', :staff_delete_session, method: :delete, data: {confirm: '本当ン位ログアウトしますか？'}, class: "text-sm underline"
+        else 
+          link_to 'ログイン', :staff_session, method: :post, data: {confirm: 'ログインしますか？'}, class: "text-sm underline"
+        end
+    %>
+    
+</header>

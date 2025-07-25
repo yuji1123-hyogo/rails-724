@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html class="h-full">
   <head>
-    <title><%= content_for(:title) || "Myapp" %></title>
+    <title><%= content_for(:title) || document_title ||"Myapp" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -22,10 +22,13 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
-      <h1 class="text-4xl font-bold text-blue-600 mt-10">Tailwindが反映されています</h1>
-      <%= yield %>
-    </main>
+  <body class="min-h-screen h-full bg-amber-200">
+    <div class="h-full relative mx-auto pb-6 bg-white">
+      <%= render "shared/header" %>
+      <main class="mx-auto flex">
+        <%= yield %>
+      </main>
+      <%= render "shared/footer"%>
+    </div>
   </body>
 </html>
